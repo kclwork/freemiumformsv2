@@ -1,72 +1,72 @@
-# LegalShield Freemium Forms — Concept 1 Prototype
+# LegalShield Freemium Forms — Concept 2 Prototype
 
 ## Overview
 
-This is a desktop wireframe prototype demonstrating Concept 1 of the LegalShield freemium forms experience — complete the form free, gate at download. Built for stakeholder presentation alongside Concept 2. Not a production build. Hi-fi design follows in Figma using Stratos once direction is approved.
+This is a desktop wireframe prototype demonstrating Concept 2 of the LegalShield freemium forms experience — partial form preview mid-experience with email gate at step 3 (curiosity model). Built for stakeholder presentation alongside Concept 1. This prototype is a communication tool for aligning on product direction and is not a production build.
 
-## Key Concept
+## Key difference from Concept 1
 
-The prospect completes the full NDA form builder for free with no interruption. The only gate is at the download moment — a valid email is required to receive the completed document. This is the generosity model. The email capture hits at the highest intent moment after all the work is done.
+**Concept 1 — generosity model:** The user completes the full form for free and hits the email gate only at the end, at the point of download.
+
+**Concept 2 — curiosity model:** The user completes steps 1 and 2 for free, then hits the email gate at step 3 after seeing their NDA taking shape. The email capture hits at a motivated mid-form moment — the user can see their work filling into the live document preview and doesn't want to lose it. After giving their email, the remaining step 3 questions unlock inline and they continue to completion.
 
 ## Flow Summary
 
-1. **Homepage** — Existing LegalShield marketing homepage with a secondary hero CTA ("Get a free legal form") that enters the forms experience. Route: `/`
-2. **Forms Landing Page** — Forms marketing landing page with hero search, category tab filter, form card grid, FAQ, pricing, and footer. Route: `/forms`
-3. **NDA Form Detail Page** — Two-column detail page with document preview (PREVIEW watermark), CTA card, FAQ, and related forms. Route: `/forms/nda`
-4. **NDA Form Builder** — Four-step form builder with live document preview on the right; fields update the preview in real time as the user types. Route: `/forms/nda/create`
-5. **Review & Email Gate** — Step 4 review screen with answer summary card and email capture gate that triggers the download. Route: `/forms/nda/create` (step 4)
-6. **Confirmation** — Post-download confirmation with success banner, delivery card, upgrade prompt, and unlocked document preview. Route: `/forms/nda/confirmation`
+1. **Homepage** — Marketing homepage with "Get a free legal form" secondary CTA. Route: `/` — Reused from Concept 1.
+2. **Forms landing page** — Browse and search attorney-drafted legal forms by category. Route: `/forms` — Reused from Concept 1.
+3. **NDA form detail** — Product detail page for the Non-disclosure Agreement with document preview, features, and FAQ. Route: `/forms/nda` — Reused from Concept 1.
+4. **Form builder — Step 1: Parties** — Collect disclosing party, receiving party, relationship, and start date. Route: `/forms/nda/create` — Reused from Concept 1.
+5. **Form builder — Step 2: Confidential info** — Collect information types, description, and duration. Route: `/forms/nda/create` — Reused from Concept 1.
+6. **Form builder — Step 3: Obligations + email gate** — Rules and exceptions fields with mid-form email gate appearing before the user can continue. After email submission remaining questions reveal inline. Route: `/forms/nda/create` — New in Concept 2.
+7. **Form builder — Step 4: Review** — Summary of all answers with Edit links and "Download my form" CTA. No email capture. Route: `/forms/nda/create` — Modified from Concept 1.
+8. **Confirmation** — Download confirmation with upgrade prompt. Route: `/forms/nda/confirmation` — Reused from Concept 1.
 
-## References Folder
+## Shared screens from Concept 1
+
+Screens 01 through 04 (Homepage, Forms landing, NDA form detail, Form builder steps 1 and 2) and the Confirmation screen are copied directly from Concept 1. If shared components (Nav, Footer, DocPreview, field primitives) are updated in either project they should be kept in sync manually.
+
+## References folder
 
 | File | Description |
 |------|-------------|
-| `00-user-flow-concept-1.png` | Full user flow diagram for Concept 1 — read this first |
-| `01-homepage-entry.png` | Existing LegalShield homepage screenshot |
-| `01-homepage-entry-annotation.png` | Annotation notes for the homepage screen |
-| `02-forms-landing-page.png` | Forms marketing landing page screenshot |
-| `02-forms-landing-page-annotation.png` | Annotation notes for the forms landing page |
-| `03-form-detail-nda.png` | NDA form detail page screenshot |
-| `03-form-detail-nda-annotation.png` | Annotation notes for the NDA detail page |
-| `04-form-step-1-parties.png` | Form builder step 1 screenshot |
-| `04-form-step-1-parties annotation.png` | Annotation notes for form step 1 |
-| `05-form-step-4-review-email-gate.png` | Step 4 review and email gate screenshot |
-| `06-email-submitted-confirmation.png` | Post-download confirmation page screenshot |
-| `06-email-submitted-confirmation-annotation.png` | Annotation notes for the confirmation screen |
-| `GENERAL INSTRUCTIONS FOR ALL SCREENS.png` | Global design and interaction rules that apply to every screen |
-| `src:components:Homepage:/` | Source files for the homepage component copied from the document review prototype |
+| `00-user-flow-concept-2.png` | Full user flow diagram for Concept 2 — new, read first |
+| `01-homepage-entry.png` | Homepage with "Get a free legal form" CTA — reused from Concept 1 |
+| `02-forms-landing-page.png` | Forms catalog with search and tab filters — reused from Concept 1 |
+| `03-form-detail-nda.png` | NDA product detail page — reused from Concept 1 |
+| `04-form-step-1-parties.png` | Form builder step 1 party fields — reused from Concept 1 |
+| `05-form-step-3-email-gate.png` | Step 3 with mid-form email gate and locked document section — new in Concept 2 |
+| `06-form-step-4-review.png` | Step 4 review with "Download my form" CTA, no email capture — modified from Concept 1 |
+| `07-confirmation.png` | Download confirmation and upgrade prompt — reused from Concept 1 |
 
-## How to Run Locally
+## How to run locally
 
 ```bash
-cd freemium-forms-concept-1
+cd freemium-forms-concept-2
 npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Opens at `http://localhost:5174`
 
-## How to Deploy
+## How to deploy
 
 ```bash
-npx vercel --prod
+vercel --prod
 ```
 
-Run from the project root. Vercel auto-detects the Vite build. The `vercel.json` catch-all rewrite handles client-side routing so all routes load correctly on hard refresh. Expected URL format: `https://freemium-forms-concept-1.vercel.app`
+Run from the project root after authenticating with `vercel login`. Link as a new project on first deploy — do not reuse the Concept 1 Vercel project. Expected URL format: `https://freemium-forms-concept-2-[hash].vercel.app`
 
-## Phase Log
+## Phase log
 
-- [x] **Phase 1** — Project setup, homepage, and routing
-- [x] **Phase 2** — Forms landing page
-- [x] **Phase 3** — NDA form detail page
-- [x] **Phase 4** — NDA form builder (steps 1–4 with live preview)
-- [x] **Phase 5** — Post-download confirmation screen
+- [x] **Phase 1** — Project setup. Confirmed screens 01–04 intact. Stripped Concept 1 email gate from step 4. Added "Download my form" stub. Updated project name and port.
+- [x] **Phase 2** — Rebuilt step 3 with progress banner, mid-form email gate (Field 1 visible, Fields 2–3 locked), inline reveal after valid email submission, locked document overlay on right column.
+- [x] **Phase 3** — Verified step 4 "Download my form" triggers PDF download and navigates to confirmation. Email from step 3 passes through form state and displays correctly on confirmation page.
+- [x] **Phase 4** — Full end-to-end QA. All screens verified against reference files. Git remote updated. Deployed to Vercel.
 
-## Notes for Developers
+## Notes for developers
 
-- **Wireframe prototype only.** Desktop only. No responsive or mobile styling. Do not attempt to adapt for mobile.
-- **Homepage is copied.** The homepage component is copied exactly from the document review prototype (`elle-summary-variant-1-v2`). The only change is the secondary CTA text ("Get a free legal form") and its link (`/forms`). Do not modify anything else on the homepage.
-- **Email capture is not connected to a real backend.** The email submission on the review step simulates success for any valid email format. No data is sent anywhere.
-- **PDF download is a static placeholder.** The download triggered after email submission serves a placeholder file. There is no real document generation.
-- **Live document preview is simulated.** The right-column document preview on the form builder updates in response to form state changes using React state. It is not powered by a real document engine.
-- **Form values are held in React state only.** No data is persisted to a database, localStorage, or any external service. Refreshing the page resets all form progress.
+- **Screens 01–04 are copied from Concept 1 unchanged.** Do not modify Homepage, Forms landing, NDA form detail, or form builder steps 1 and 2.
+- **Email is captured at step 3, not step 4.** The `email` value must be stored in React state and passed to the confirmation page via React Router `state` on navigation.
+- **PDF download triggers on "Download my form" click at step 4**, not on email submission. Email submission at step 3 only unlocks the remaining questions inline.
+- **After email submission at step 3, the remaining questions reveal inline** without page navigation — a smooth fade-in of the locked fields below the email gate.
+- **All form values are held in React state and are not persisted.** Refreshing the page resets the form.

@@ -1,165 +1,116 @@
-# LegalShield Freemium Forms — Concept 1 Prototype
-## Complete the form free, gate at download
+# LegalShield Freemium Forms — Concept 2 Prototype
+## Partial form preview, gate at step 3
 
 ---
 
-## What This Is
+## What this is
 
-A desktop wireframe prototype demonstrating Concept 1 of the LegalShield freemium forms experience. Stakeholder communication tool. Not a production build. Hi-fi design follows in Figma using the Stratos design system once direction is approved.
-
----
-
-## The Problem We're Solving
-
-LegalShield wants to offer a freemium forms experience on the marketing site to drive email lead capture and eventual membership conversion. Forms will be powered by a third-party vendor — LegalShield owns the prospect-facing experience around the vendor. This prototype demonstrates the ideal experience before vendor selection.
+A desktop wireframe prototype demonstrating Concept 2 of the LegalShield freemium forms experience. Stakeholder communication tool for aligning on product direction before hi-fi design and engineering investment. Not a production build.
 
 ---
 
-## Test Goal
+## The problem we're solving
 
-- **Primary goal:** Email capture
-- **Secondary goal:** Membership conversion
-- All users are treated as prospects. No member check or authentication.
+Same as Concept 1 — exposing freemium legal forms to prospects on the LegalShield marketing site to drive email lead capture and eventual membership conversion. The forms experience gives prospects real, immediate value and creates a natural entry point into the LegalShield product without requiring a subscription upfront.
 
 ---
 
-## The Concept
+## Test goal
 
-**Generosity model.** The prospect browses a forms catalog, selects an NDA, reads the form detail page, and fills out the complete four-step NDA form builder for free with no interruption. They review their answers, then hit the email gate only at the download moment. Email delivery and browser download are triggered simultaneously after valid email submission. An upgrade prompt appears after delivery.
-
----
-
-## The Six Screens
-
-1. **Homepage** — Existing LegalShield marketing homepage with a secondary hero CTA that enters the forms experience. Route: `/` — Reference: `01-homepage-entry.png`
-2. **Forms Landing Page** — Forms marketing landing page with hero search, category tab filter, form card grid, FAQ, pricing, and footer. Route: `/forms` — Reference: `02-forms-landing-page.png`
-3. **NDA Form Detail Page** — Two-column detail page with document preview (PREVIEW watermark), CTA card, FAQ, and related forms. Route: `/forms/nda` — Reference: `03-form-detail-nda.png`
-4. **NDA Form Builder (Steps 1–3)** — Three-step form builder with live document preview; the right column updates in real time as the user types. Route: `/forms/nda/create` — Reference: `04-form-step-1-parties.png`
-5. **Review & Email Gate (Step 4)** — Answer summary card and email capture gate that triggers the download. Route: `/forms/nda/create` (step 4) — Reference: `05-form-step-4-review-email-gate.png`
-6. **Confirmation** — Post-download success screen with banner, delivery card, upgrade prompt, and unlocked document preview. Route: `/forms/nda/confirmation` — Reference: `06-email-submitted-confirmation.png`
+- **Primary:** Email capture from prospects engaging with the form builder
+- **Secondary:** Membership conversion downstream from email nurture
+- **Audience:** All users treated as prospects — no logged-in or member states in this prototype
 
 ---
 
-## The Four Form Steps
+## The concept — curiosity model
 
-1. **Step 1 — Parties**
-   - Heading: "Who's involved in this agreement?"
-   - Subheading: "Enter the names and roles of the parties entering into this NDA."
-   - Fields: Disclosing Party Name, Disclosing Party Type (Individual / Company), Receiving Party Name, Receiving Party Type (Individual / Company)
-   - CTA: "Continue"
+The prospect fills out steps 1 and 2 of the NDA form builder completely free. At step 3 they see their NDA is taking shape — steps 1 and 2 are confirmed saved and the live document preview on the right shows their answers filling in. An email gate appears mid-step before they can complete step 3 and proceed.
 
-2. **Step 2 — Dates & Terms**
-   - Heading: "When does this agreement take effect?"
-   - Subheading: "Set the start date and how long the confidentiality obligation lasts."
-   - Fields: Effective Date, Confidentiality Period (dropdown), Governing State (dropdown)
-   - CTA: "Continue"
+The open loop of an incomplete form with visible progress drives email submission. The user has already invested time answering questions and can see their named document in the preview. Stopping them here, when they're motivated and mid-task, is the core mechanic.
 
-3. **Step 3 — Confidential Information**
-   - Heading: "What information is being protected?"
-   - Subheading: "Describe the confidential information covered by this agreement."
-   - Fields: Description of Confidential Information (textarea), Exclusions (textarea, optional)
-   - CTA: "Continue"
-
-4. **Step 4 — Review & Download**
-   - Heading: "Review your NDA"
-   - Subheading: "Check your answers before downloading. Enter your email to receive your completed document."
-   - Content: Summary card with all answers from steps 1–3, each with an Edit link; email input field; download trigger button
-   - CTA: "Get my free NDA"
+After giving their email the remaining step 3 questions unlock inline. They complete step 3, review all their answers on step 4, and click "Download my form" to receive their completed NDA.
 
 ---
 
-## Key Copy Decisions
+## How Concept 2 differs from Concept 1
 
-**Forms Landing Page**
-- Hero headline: "Legal forms, done right."
-- Hero subheadline: "Free to complete. Download when you're ready."
-- Search placeholder: "Search forms — try 'NDA', 'lease', 'bill of sale'…"
-- Browse section heading: "Browse all forms"
-
-**NDA Form Card**
-- Card label: "Non-Disclosure Agreement"
-- Card description: "Protect confidential information shared between two parties."
-- Card tag: "Free"
-
-**Form Builder — Step headings and subheadings**
-- Step 1: "Who's involved in this agreement?" / "Enter the names and roles of the parties entering into this NDA."
-- Step 2: "When does this agreement take effect?" / "Set the start date and how long the confidentiality obligation lasts."
-- Step 3: "What information is being protected?" / "Describe the confidential information covered by this agreement."
-- Step 4: "Review your NDA" / "Check your answers before downloading. Enter your email to receive your completed document."
-
-**Field labels and helper text**
-- Disclosing Party Name — helper: "The party sharing confidential information"
-- Disclosing Party Type — options: Individual, Company
-- Receiving Party Name — helper: "The party receiving confidential information"
-- Receiving Party Type — options: Individual, Company
-- Effective Date — helper: "The date this agreement becomes binding"
-- Confidentiality Period — helper: "How long the receiving party must keep information confidential"
-- Governing State — helper: "The state whose laws govern this agreement"
-- Description of Confidential Information — helper: "Be specific — vague descriptions are harder to enforce"
-- Exclusions — helper: "Optional — list any information that is not covered by this NDA"
-
-**Email gate**
-- Heading: "Your NDA is ready."
-- Subheadline: "Enter your email and we'll send your completed document. It also downloads instantly to your browser."
-- Email placeholder: "Enter your email address"
-- Disclaimer: "No account required. We'll send your document and occasional legal tips. Unsubscribe any time."
-- CTA button: "Get my free NDA"
-
-**Confirmation screen**
-- Success banner: "Your NDA has been sent to [email]"
-- Delivery card heading: "What happens next"
-- Delivery card body: "Check your inbox — your completed NDA is on its way. The document also downloaded to your browser."
-- Upgrade prompt heading: "Want a lawyer to review it?"
-- Upgrade prompt body: "LegalShield members get unlimited document reviews from a dedicated provider law firm. Starting at $29/month."
-- Upgrade bullet 1: "Unlimited legal consultations"
-- Upgrade bullet 2: "Document review and attorney letters"
-- Upgrade bullet 3: "Cancel any time"
-- Primary upgrade CTA: "See plans"
-- Secondary upgrade CTA: "Talk to an attorney"
+| | Concept 1 — generosity model | Concept 2 — curiosity model |
+|---|---|---|
+| Gate position | Step 4 — after full form completion | Step 3 — mid-experience |
+| What's free | The entire form | Steps 1 and 2 only |
+| Email capture moment | Download moment — full task complete | Mid-task — invested but not done |
+| Motivation lever | "You're done, just give us your email" | "You've started something, don't lose it" |
+| Step 4 | Email capture + download trigger | Review + "Download my form" only |
 
 ---
 
-## Key Design Decisions
+## The seven screens
 
-- **Desktop only.** No responsive or mobile styling. Fixed layout, min-width assumed 1280px.
-- **Black, white, and grey only.** The only color exceptions are LegalShield brand purple for primary buttons, green for the success banner and confirmation states, and red for invalid email error state.
-- **system-ui font throughout.** No external typefaces loaded.
-- **Two-column layout throughout.** Form detail page: 60% left (content) / 40% right (CTA + preview). Form builder: 40% left (form questions) / 60% right (live document preview).
-- **Live document preview updates in real time.** As the user types into any field, the corresponding variable in the right-column document preview updates immediately. The update is a subtle fade, not an abrupt jump.
-- **PREVIEW watermark on all builder steps.** The watermark is present on the document preview throughout the form builder and on the form detail page. It is removed on the confirmation screen once the email has been submitted.
-- **Stepper updates with checkmarks.** Completed steps show a checkmark. The active step shows the step number. Future steps are visually muted.
-- **All form values are preserved across steps.** Navigating back does not reset previously entered values. The stepper allows backward navigation to completed steps.
-- **Edit links on the review step.** Each section in the Step 4 summary card has an Edit link that navigates directly to the correct step. Returning from an edit returns the user to Step 4.
-- **Fake PDF download triggered on email submission.** A static placeholder PDF is served to the browser on form submit. No real document is generated.
-- **"Talk to an attorney" scrolls to pricing.** The secondary CTA on the confirmation upgrade prompt scrolls to the pricing section on the same page (or navigates to the plans page).
+1. **Homepage** — Marketing homepage with "Get a free legal form" secondary CTA introducing the forms product. Route: `/`. Reference: `01-homepage-entry.png`. Reused from Concept 1.
+
+2. **Forms landing page** — Browse and search attorney-drafted legal forms by category and tab filter. Route: `/forms`. Reference: `02-forms-landing-page.png`. Reused from Concept 1.
+
+3. **NDA form detail** — Product detail page for the Non-disclosure Agreement with live document preview, feature list, FAQ, and primary "Start for free" CTA. Route: `/forms/nda`. Reference: `03-form-detail-nda.png`. Reused from Concept 1.
+
+4. **Form builder — Step 1: Parties** — Collect disclosing party name, relationship to recipient, receiving party name, and agreement start date. Live document preview updates in real time. Route: `/forms/nda/create`. Reference: `04-form-step-1-parties.png`. Reused from Concept 1.
+
+5. **Form builder — Step 2: Confidential info** — Collect information types, free-text description, and duration. Live document preview continues to update. Route: `/forms/nda/create`. Reused from Concept 1.
+
+6. **Form builder — Step 3: Obligations + email gate** — Rules and exceptions fields with progress banner confirming steps 1 and 2 are saved. Mid-form email gate appears inline before the user can proceed. After email submission remaining questions reveal inline. Right column document preview shows locked Section 4 overlay that resolves after email submission. Route: `/forms/nda/create`. Reference: `05-form-step-3-email-gate.png`. **New in Concept 2.**
+
+7. **Form builder — Step 4: Review** — Full summary of all answers with inline Edit links per field. "Download my form" primary CTA triggers PDF download and navigates to confirmation. No email capture at this step. Route: `/forms/nda/create`. Reference: `06-form-step-4-review.png`. **Modified from Concept 1.**
+
+8. **Confirmation** — Download confirmation with prompt to upgrade for attorney review, Subscribe to a plan CTA, and email copy notification. Route: `/forms/nda/confirmation`. Reference: `07-confirmation.png`. Reused from Concept 1.
 
 ---
 
-## What This Prototype Does Not Include
+## Key copy decisions unique to Concept 2
 
-- Final color or visual design (follows in Figma with Stratos)
+- **Progress banner (step 3):** "Your NDA is taking shape — steps 1 and 2 are completed and saved."
+- **Email gate heading:** "Before you continue…"
+- **Email gate subheadline:** "Your NDA is taking shape — enter your email to finish it. We'll also save your progress so you can come back anytime."
+- **Email gate disclaimer:** "By continuing you agree to receive emails from LegalShield. View our Privacy Policy. Legal language is provided by LegalShield attorneys and may not be edited without a paid plan."
+- **Locked document section label:** "Section 4 — unlocks after email"
+- **Step 4 CTA:** "Download my form" (no email input — already captured at step 3)
+
+---
+
+## Key design decisions unique to Concept 2
+
+- Email gate appears at step 3, not step 4 — the user is mid-task with visible progress when the gate fires
+- Remaining step 3 questions reveal inline after email submission with a smooth fade — no page navigation
+- Locked document section overlay in the right column fades away after email submission, completing the preview
+- Step 4 has no email capture — only the review table and "Download my form" button
+- Email captured at step 3 is stored in React state and passed to the confirmation page
+- PDF download triggers on "Download my form" click at step 4, not on email submission
+- Document preview on step 3 shows PREVIEW watermark and a locked Section 4 indicator before email, resolving after
+
+---
+
+## What this prototype does not include
+
+- Color or final visual design beyond the specified primary purple (#692BEE)
 - Real backend email capture or CRM integration
-- Real document generation engine
-- Third-party vendor integration
-- Member check or authentication
+- Real document generation (PDF is a placeholder text file)
+- Vendor or third-party service integration
 - Mobile responsive design
-- Accessibility compliance (WCAG)
+- Accessibility compliance
 
 ---
 
-## Next Steps After Stakeholder Approval
+## Next steps after stakeholder approval
 
-1. Hi-fi design in Figma using the Stratos design system
-2. Concept 2 prototype built separately for comparison
-3. Vendor evaluation informed by concept requirements (form builder, document preview, PDF generation)
-4. Final build handed off to engineering with Figma specs
+1. Present both Concept 1 and Concept 2 to Scott and Leann for directional feedback
+2. Select winning concept for hi-fi design in Figma using Stratos design system
+3. Vendor evaluation informed by document generation and email capture requirements
+4. Final build handed to engineering with full design specs
 
 ---
 
-## Phase Log
+## Phase log
 
-- [x] **Phase 1** — Project setup, homepage, and routing
-- [x] **Phase 2** — Forms landing page
-- [x] **Phase 3** — NDA form detail page
-- [x] **Phase 4** — NDA form builder (steps 1–4 with live preview)
-- [x] **Phase 5** — Post-download confirmation screen
+- [x] **Phase 1** — Project setup. Confirmed screens 01–04 intact. Stripped Concept 1 email gate from step 4. Added "Download my form" stub. Updated project name and port.
+- [x] **Phase 2** — Rebuilt step 3 with progress banner, mid-form email gate (Field 1 visible, Fields 2–3 locked), inline reveal after valid email submission, locked document overlay on right column.
+- [x] **Phase 3** — Verified step 4 "Download my form" triggers PDF download and navigates to confirmation. Email from step 3 passes through form state and displays correctly on confirmation page.
+- [x] **Phase 4** — Full end-to-end QA. All screens verified against reference files. Git remote updated. Deployed to Vercel.

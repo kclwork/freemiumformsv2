@@ -66,7 +66,28 @@ function Val({ value, placeholder }) {
     : <span className={styles.docPlaceholder}>{placeholder}</span>
 }
 
-function DocPreview({ step, form }) {
+function LockIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+      <rect x="2" y="5.5" width="9" height="6.5" rx="1.5" fill="#bbb"/>
+      <path d="M4 5.5V3.5a2.5 2.5 0 015 0v2" stroke="#bbb" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+    </svg>
+  )
+}
+
+function DocIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="2.5" y="1.5" width="9" height="13" rx="1.5" stroke="#692BEE" strokeWidth="1.5" fill="none"/>
+      <line x1="5" y1="5.5" x2="9" y2="5.5" stroke="#692BEE" strokeWidth="1.2" strokeLinecap="round"/>
+      <line x1="5" y1="7.5" x2="10" y2="7.5" stroke="#692BEE" strokeWidth="1.2" strokeLinecap="round"/>
+      <line x1="5" y1="9.5" x2="8" y2="9.5" stroke="#692BEE" strokeWidth="1.2" strokeLinecap="round"/>
+    </svg>
+  )
+}
+
+function DocPreview({ step, form, emailUnlocked }) {
+  const gated = step === 3 && !emailUnlocked
   const disc = form.disclosingParty
   const recv = form.receivingParty
 
@@ -87,7 +108,7 @@ function DocPreview({ step, form }) {
           <span className={styles.docPanelTitle}>{docTitle}</span>
           <span className={styles.previewBadge}>PREVIEW</span>
         </div>
-        <div className={styles.docText}>
+        <div className={`${styles.docText} ${gated ? styles.docTextGated : ''}`}>
           <p className={styles.docTextTitle}>Non-Disclosure Agreement</p>
           <hr className={styles.docTextDivider} />
 
@@ -167,6 +188,19 @@ function DocPreview({ step, form }) {
 
           <div className={styles.watermark}>PREVIEW</div>
         </div>
+
+        {step === 3 && (
+          <div className={`${styles.lockedOverlay} ${emailUnlocked ? styles.lockedOverlayGone : ''}`}>
+            <div className={styles.lockedFade} />
+            <div className={styles.lockedContent}>
+              <span className={styles.lockedIconWrap}><LockIcon /></span>
+              <div>
+                <p className={styles.lockedLabel}>Section 4 — unlocks after email</p>
+                <p className={styles.lockedSublabel}>Enter your email to unlock the full review.</p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
       <p className={styles.docPageLabel}>Preview: page 1 of 4</p>
     </div>
@@ -358,51 +392,116 @@ function Step2({ form, update, onBack, onNext }) {
   )
 }
 
-// ── Step 3: Obligations ───────────────────────────────────────────────────────
+// ── Step 3: Obligations + Email Gate ─────────────────────────────────────────
 
-function Step3({ form, update, onBack, onNext }) {
+const GATE_ALLOWED_USE_OPTIONS = [
+  "Only for performing services you've hired them for",
+  "Only for evaluating a potential business relationship",
+  "Only for the specific project described in this agreement",
+]
+
+function Step3({ form, update, emailUnlocked, onEmailUnlock, onBack, onNext }) {
+  const [emailVal, setEmailVal] = useState(form.email || '')
+  const [emailError, setEmailError] = useState('')
+
+  function handleEmailSubmit() {
+    if (!isValidEmail(emailVal)) {
+      setEmailError('Please enter a valid email address')
+      return
+    }
+    setEmailError('')
+    update('email', emailVal)
+    onEmailUnlock()
+  }
+
   return (
     <div className={styles.stepContent}>
-      <h2 className={styles.stepHeading}>What can the recipient do with your information?</h2>
-      <p className={styles.stepSub}>These are the rules the receiving party must follow. We've set sensible defaults — review and adjust if needed.</p>
 
+      {/* Progress banner */}
+      <div className={styles.progressBanner}>
+        <span className={styles.progressBannerIcon}><DocIcon /></span>
+        <span className={styles.progressBannerText}>Your NDA is taking shape — steps 1 and 2 are completed and saved.</span>
+      </div>
+
+      <h2 className={styles.stepHeading}>Rules and exceptions</h2>
+      <p className={styles.stepSub}>Tell us what the recipient is allowed to do with your information.</p>
+
+      {/* Field 1 — always visible above gate */}
       <div className={styles.fieldGroup}>
         <RadioGroup
           label="What is the recipient allowed to use this information for?"
-          helper="Limit their use to a specific purpose for the strongest protection."
-          options={ALLOWED_USE_OPTIONS}
+          options={GATE_ALLOWED_USE_OPTIONS}
           value={form.allowedUse}
           onChange={v => update('allowedUse', v)}
         />
-        <RadioGroup
-          label="Can the recipient share your information with anyone?"
-          helper="In most cases you'll want to restrict sharing."
-          options={SHARING_OPTIONS}
-          value={form.sharing}
-          onChange={v => update('sharing', v)}
-        />
-        <SelectInput
-          label="Which state's laws govern this agreement?"
-          placeholder="Select a state"
-          value={form.governingState}
-          onChange={v => update('governingState', v)}
-          options={US_STATES}
-        />
       </div>
 
-      <div className={styles.stepCtas}>
-        <button className={styles.btnBack} onClick={onBack}>← Back</button>
-        <button className={styles.btnNext} onClick={onNext}>Save and continue →</button>
-      </div>
+      {/* Email gate — shown until unlocked */}
+      {!emailUnlocked && (
+        <>
+          <div className={styles.gateDivider}>
+            <span className={styles.beforeContinueLabel}>Before you continue...</span>
+          </div>
+
+          <div className={styles.gateCard}>
+            <h3 className={styles.gateHeading}>Your NDA is taking shape — enter your email to finish it.</h3>
+            <p className={styles.gateSub}>Enter your email to unlock step 4 and complete your NDA. We'll also save your progress so you can come back anytime.</p>
+            <div className={`${styles.emailInputRow} ${emailError ? styles.emailInputRowError : ''}`}>
+              <input
+                type="email"
+                className={styles.emailInput}
+                placeholder="Email address"
+                value={emailVal}
+                onChange={e => { setEmailVal(e.target.value); if (emailError) setEmailError('') }}
+                onKeyDown={e => e.key === 'Enter' && handleEmailSubmit()}
+              />
+              <button className={styles.emailSubmitBtn} onClick={handleEmailSubmit} aria-label="Submit">→</button>
+            </div>
+            {emailError && <p className={styles.emailError}>{emailError}</p>}
+            <p className={styles.emailDisclaimer}>
+              By continuing you agree to receive emails from LegalShield. View our{' '}
+              <span style={{ textDecoration: 'underline', cursor: 'pointer' }}>Privacy Policy</span>. Legal language is provided by LegalShield attorneys and may not be edited without a paid plan.
+            </p>
+          </div>
+
+          <div className={styles.stepCtas}>
+            <button className={styles.btnBack} onClick={onBack}>← Back</button>
+          </div>
+        </>
+      )}
+
+      {/* Remaining fields — revealed after email */}
+      {emailUnlocked && (
+        <div className={styles.revealSection}>
+          <div className={styles.fieldGroup}>
+            <RadioGroup
+              label="Can the recipient share your information with anyone?"
+              helper="In most cases you'll want to restrict sharing."
+              options={SHARING_OPTIONS}
+              value={form.sharing}
+              onChange={v => update('sharing', v)}
+            />
+            <SelectInput
+              label="Which state's laws govern this agreement?"
+              placeholder="Select a state"
+              value={form.governingState}
+              onChange={v => update('governingState', v)}
+              options={US_STATES}
+            />
+          </div>
+          <div className={styles.stepCtas}>
+            <button className={styles.btnBack} onClick={onBack}>← Back</button>
+            <button className={styles.btnNext} onClick={onNext}>Save and continue →</button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
 
-// ── Step 4: Review & Email Gate ───────────────────────────────────────────────
+// ── Step 4: Review & Download ─────────────────────────────────────────────────
 
-function Step4({ form, update, onBack, onEditStep, onSubmit }) {
-  const [emailError, setEmailError] = useState('')
-
+function Step4({ form, onBack, onEditStep, onSubmit }) {
   const rows = [
     { label: 'Disclosing party', value: form.disclosingParty, editStep: 1 },
     { label: 'Receiving party',  value: form.receivingParty,  editStep: 1 },
@@ -413,21 +512,11 @@ function Step4({ form, update, onBack, onEditStep, onSubmit }) {
     { label: 'Jurisdiction',     value: form.governingState,  editStep: 3 },
   ]
 
-  function handleSubmit() {
-    if (!isValidEmail(form.email)) {
-      setEmailError('Please enter a valid email address')
-      return
-    }
-    setEmailError('')
-    onSubmit()
-  }
-
   return (
     <div className={styles.stepContent}>
-      <h2 className={styles.stepHeading}>Your NDA is ready to download.</h2>
-      <p className={styles.stepSub}>Take a moment to review your details below. Everything look right? Enter your email to get your completed NDA.</p>
+      <h2 className={styles.stepHeading}>Your NDA is ready to download</h2>
+      <p className={styles.stepSub}>Take a moment to review your details below. Everything look right?</p>
 
-      {/* Summary card */}
       <div className={styles.reviewCard}>
         <p className={styles.reviewCardLabel}>Review your details</p>
         <div className={styles.reviewTable}>
@@ -441,26 +530,7 @@ function Step4({ form, update, onBack, onEditStep, onSubmit }) {
         </div>
       </div>
 
-      {/* Email gate */}
-      <div className={styles.emailCard}>
-        <h3 className={styles.emailCardHeading}>Your NDA is ready.</h3>
-        <p className={styles.emailCardSub}>Enter your email and we'll send you a copy and unlock your download.</p>
-        <div className={`${styles.emailInputRow} ${emailError ? styles.emailInputRowError : ''}`}>
-          <input
-            type="email"
-            className={styles.emailInput}
-            placeholder="Email address"
-            value={form.email}
-            onChange={e => { update('email', e.target.value); if (emailError) setEmailError('') }}
-            onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-          />
-          <button className={styles.emailSubmitBtn} onClick={handleSubmit} aria-label="Submit">→</button>
-        </div>
-        {emailError && <p className={styles.emailError}>{emailError}</p>}
-        <p className={styles.emailDisclaimer}>
-          By continuing you agree to receive emails from LegalShield. View our Privacy Policy. Legal language is provided by LegalShield attorneys and may not be edited without a paid plan.
-        </p>
-      </div>
+      <button className={styles.btnDownload} onClick={onSubmit}>Download my form</button>
 
       <div className={styles.stepCtas}>
         <button className={styles.btnBack} onClick={onBack}>← Back</button>
@@ -475,6 +545,7 @@ export default function FormBuilder() {
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [form, setForm] = useState(INITIAL_FORM)
+  const [emailUnlocked, setEmailUnlocked] = useState(false)
   const topRef = useRef(null)
 
   useEffect(() => {
@@ -500,7 +571,7 @@ export default function FormBuilder() {
 
   function handleSubmit() {
     triggerPDFDownload(form.disclosingParty, form.receivingParty)
-    navigate('/forms/nda/confirmation', { state: { form } })
+    navigate('/forms/nda/confirmation', { state: { form, emailCollectedAtStep: 3 } })
   }
 
   return (
@@ -522,11 +593,11 @@ export default function FormBuilder() {
           <div className={styles.leftCol}>
             {step === 1 && <Step1 form={form} update={update} onBack={goBack} onNext={goNext} />}
             {step === 2 && <Step2 form={form} update={update} onBack={goBack} onNext={goNext} />}
-            {step === 3 && <Step3 form={form} update={update} onBack={goBack} onNext={goNext} />}
-            {step === 4 && <Step4 form={form} update={update} onBack={goBack} onEditStep={editStep} onSubmit={handleSubmit} />}
+            {step === 3 && <Step3 form={form} update={update} emailUnlocked={emailUnlocked} onEmailUnlock={() => setEmailUnlocked(true)} onBack={goBack} onNext={goNext} />}
+            {step === 4 && <Step4 form={form} onBack={goBack} onEditStep={editStep} onSubmit={handleSubmit} />}
           </div>
           <div className={styles.rightCol}>
-            <DocPreview step={step} form={form} />
+            <DocPreview step={step} form={form} emailUnlocked={emailUnlocked} />
           </div>
         </div>
       </div>

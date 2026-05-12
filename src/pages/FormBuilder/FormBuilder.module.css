@@ -328,6 +328,25 @@
   background: #5722c8;
 }
 
+.btnDownload {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 28px;
+  background: #692BEE;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btnDownload:hover {
+  background: #5722c8;
+}
+
 /* ─────────────────────────────────────────
    STEP 4 — REVIEW CARD
 ───────────────────────────────────────── */
@@ -507,6 +526,7 @@
   overflow: hidden;
   background: #fff;
   box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  position: relative;
 }
 
 .docPanelHeader {
@@ -615,6 +635,11 @@
   min-height: 380px;
 }
 
+.docTextGated {
+  max-height: 460px;
+  overflow: hidden;
+}
+
 .docTextTitle {
   text-align: center;
   font-size: 11px;
@@ -675,4 +700,154 @@
   color: #222;
   font-style: normal;
   font-weight: 600;
+}
+
+/* ─────────────────────────────────────────
+   STEP 3 — PROGRESS BANNER
+───────────────────────────────────────── */
+.progressBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f0f4fb;
+  border: 1px solid #d8e2f5;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.progressBannerIcon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  line-height: 1;
+}
+
+.progressBannerText {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────
+   STEP 3 — EMAIL GATE
+───────────────────────────────────────── */
+.gateDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.gateDivider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e8e8e8;
+}
+
+.beforeContinueLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+.gateCard {
+  background: #fafafa;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gateHeading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.15px;
+  line-height: 1.4;
+}
+
+.gateSub {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #666;
+  margin-top: -2px;
+}
+
+/* ─────────────────────────────────────────
+   STEP 3 — REVEALED FIELDS FADE-IN
+───────────────────────────────────────── */
+.revealSection {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: revealFadeIn 200ms ease forwards;
+}
+
+@keyframes revealFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─────────────────────────────────────────
+   DOC PREVIEW — LOCKED OVERLAY (STEP 3)
+───────────────────────────────────────── */
+.lockedOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.lockedOverlayGone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lockedFade {
+  height: 48px;
+  background: linear-gradient(to bottom, transparent, #fff);
+}
+
+.lockedContent {
+  background: #fff;
+  border-top: 1px solid #e8e8e8;
+  padding: 10px 16px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lockedIconWrap {
+  flex-shrink: 0;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.lockedLabel {
+  font-size: 10px;
+  font-weight: 600;
+  color: #555;
+  line-height: 1.4;
+  font-family: system-ui, sans-serif;
+}
+
+.lockedSublabel {
+  font-size: 10px;
+  color: #999;
+  line-height: 1.4;
+  margin-top: 2px;
+  font-family: system-ui, sans-serif;
 }
