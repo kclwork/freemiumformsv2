@@ -531,10 +531,6 @@ function Step4({ form, onBack, onEditStep, onSubmit }) {
       </div>
 
       <button className={styles.btnDownload} onClick={onSubmit}>Download my form</button>
-
-      <div className={styles.stepCtas}>
-        <button className={styles.btnBack} onClick={onBack}>← Back</button>
-      </div>
     </div>
   )
 }
