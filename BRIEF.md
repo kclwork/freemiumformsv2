@@ -72,7 +72,7 @@ After giving their email the remaining step 3 questions unlock inline. They comp
 - **Email gate subheadline:** "Your NDA is taking shape — enter your email to finish it. We'll also save your progress so you can come back anytime."
 - **Email gate disclaimer:** "By continuing you agree to receive emails from LegalShield. View our Privacy Policy. Legal language is provided by LegalShield attorneys and may not be edited without a paid plan."
 - **Locked document section label:** "Section 4 — unlocks after email"
-- **Step 4 CTA:** "Download my form" (no email input — already captured at step 3)
+- **Step 4 CTA:** "Download my form" — sole CTA on the step, no Back button, no email input (already captured at step 3)
 
 ---
 
@@ -81,7 +81,7 @@ After giving their email the remaining step 3 questions unlock inline. They comp
 - Email gate appears at step 3, not step 4 — the user is mid-task with visible progress when the gate fires
 - Remaining step 3 questions reveal inline after email submission with a smooth fade — no page navigation
 - Locked document section overlay in the right column fades away after email submission, completing the preview
-- Step 4 has no email capture — only the review table and "Download my form" button
+- Step 4 has no email capture and no Back button — only the review table and "Download my form" button
 - Email captured at step 3 is stored in React state and passed to the confirmation page
 - PDF download triggers on "Download my form" click at step 4, not on email submission
 - Document preview on step 3 shows PREVIEW watermark and a locked Section 4 indicator before email, resolving after
@@ -114,3 +114,4 @@ After giving their email the remaining step 3 questions unlock inline. They comp
 - [x] **Phase 2** — Rebuilt step 3 with progress banner, mid-form email gate (Field 1 visible, Fields 2–3 locked), inline reveal after valid email submission, locked document overlay on right column.
 - [x] **Phase 3** — Verified step 4 "Download my form" triggers PDF download and navigates to confirmation. Email from step 3 passes through form state and displays correctly on confirmation page.
 - [x] **Phase 4** — Full end-to-end QA. All screens verified against reference files. Git remote updated. Deployed to Vercel.
+- [x] **Post-launch** — Removed Back button from step 4 (sole CTA is "Download my form"). Updated page title to "LegalShield — Free Legal Forms". Pushed to GitHub and redeployed to Vercel.

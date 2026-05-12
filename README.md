@@ -62,11 +62,13 @@ Run from the project root after authenticating with `vercel login`. Link as a ne
 - [x] **Phase 2** — Rebuilt step 3 with progress banner, mid-form email gate (Field 1 visible, Fields 2–3 locked), inline reveal after valid email submission, locked document overlay on right column.
 - [x] **Phase 3** — Verified step 4 "Download my form" triggers PDF download and navigates to confirmation. Email from step 3 passes through form state and displays correctly on confirmation page.
 - [x] **Phase 4** — Full end-to-end QA. All screens verified against reference files. Git remote updated. Deployed to Vercel.
+- [x] **Post-launch** — Removed Back button from step 4 (sole CTA is "Download my form"). Updated page title to "LegalShield — Free Legal Forms". Pushed to GitHub and redeployed to Vercel.
 
 ## Notes for developers
 
 - **Screens 01–04 are copied from Concept 1 unchanged.** Do not modify Homepage, Forms landing, NDA form detail, or form builder steps 1 and 2.
 - **Email is captured at step 3, not step 4.** The `email` value must be stored in React state and passed to the confirmation page via React Router `state` on navigation.
 - **PDF download triggers on "Download my form" click at step 4**, not on email submission. Email submission at step 3 only unlocks the remaining questions inline.
+- **Step 4 has no Back button.** "Download my form" is the sole CTA on the step.
 - **After email submission at step 3, the remaining questions reveal inline** without page navigation — a smooth fade-in of the locked fields below the email gate.
 - **All form values are held in React state and are not persisted.** Refreshing the page resets the form.
